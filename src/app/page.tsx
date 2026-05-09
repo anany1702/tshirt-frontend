@@ -74,15 +74,16 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {['Marvel', 'DC', 'Tech'].map((theme, i) => (
-              <motion.div 
-                key={theme}
-                whileHover={{ y: -10 }}
-                className="aspect-[4/5] bg-gray-50 border border-gray-100 flex flex-col justify-end p-8 relative overflow-hidden group cursor-pointer"
-              >
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors" />
-                <h3 className="text-3xl font-serif z-10">{theme}</h3>
-                <span className="text-xs uppercase tracking-widest text-gray-400 mt-2 z-10 font-bold group-hover:text-black transition-colors">Explore Collection</span>
-              </motion.div>
+              <Link href="/product/1" key={theme}>
+                <motion.div 
+                  whileHover={{ y: -10 }}
+                  className="aspect-[4/5] bg-gray-50 border border-gray-100 flex flex-col justify-end p-8 relative overflow-hidden group cursor-pointer"
+                >
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors" />
+                  <h3 className="text-3xl font-serif z-10">{theme}</h3>
+                  <span className="text-xs uppercase tracking-widest text-gray-400 mt-2 z-10 font-bold group-hover:text-black transition-colors">Explore Collection</span>
+                </motion.div>
+              </Link>
             ))}
           </div>
         </div>
