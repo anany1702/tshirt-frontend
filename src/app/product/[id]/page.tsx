@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight, ShieldCheck, Truck, RotateCcw, Plus, Minus, Star } from "lucide-react";
 import Link from "next/link";
 
+import { useCart } from "@/context/CartContext";
+
 // Mock data to simulate backend response
 const MOCK_PRODUCT = {
   id: "1",
@@ -28,6 +30,7 @@ const SIZES = ["S", "M", "L", "XL", "XXL"];
 const COLORS = ["Black", "White"];
 
 export default function ProductPage() {
+  const { addItem } = useCart();
   const [selectedSize, setSelectedSize] = useState("M");
   const [selectedColor, setSelectedColor] = useState("Black");
   const [quantity, setQuantity] = useState(1);
@@ -36,6 +39,17 @@ export default function ProductPage() {
   const currentVariant = MOCK_PRODUCT.variants.find(
     v => v.size === selectedSize && v.color === selectedColor
   ) || MOCK_PRODUCT.variants[0];
+
+  const handleAddToCart = () => {
+    addItem({
+      id: currentVariant.id,
+      name: MOCK_PRODUCT.name,
+      price: currentVariant.price,
+      size: selectedSize,
+      color: selectedColor,
+      quantity: quantity
+    });
+  };
 
   return (
     <main className="min-h-screen bg-white pb-24">
@@ -163,7 +177,10 @@ export default function ProductPage() {
 
             {/* Actions */}
             <div className="space-y-4 mb-12">
-              <button className="w-full bg-black text-white py-5 font-bold hover:bg-gray-900 transition-all uppercase tracking-widest text-xs">
+              <button 
+                onClick={handleAddToCart}
+                className="w-full bg-black text-white py-5 font-bold hover:bg-gray-800 transition-all uppercase tracking-widest text-xs"
+              >
                 Add to Shopping Bag
               </button>
               <button className="w-full border border-gray-200 py-5 font-bold hover:bg-gray-50 transition-all uppercase tracking-widest text-xs">
